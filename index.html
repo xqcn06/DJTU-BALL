@@ -58,15 +58,15 @@
 
         header {
             text-align: center;
-            margin-bottom: 0.5rem;
-            padding: 0.5rem;
+            margin-bottom: 0.25rem;
+            padding: 0.25rem;
         }
 
         h1 {
             font-size: 1.8rem;  /* 稍微减小字体 */
             margin-bottom: 0.5rem;
             background: var(--card-bg);
-            padding: 1rem;
+            padding: 0.8rem;
             border-radius: 8px;
             box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
             border: 1px solid var(--card-border);
@@ -75,20 +75,19 @@
             line-height: 1.3;
         }
 
-
         .main-content {
             display: flex;
             flex-direction: column;
             flex: 1;
-            gap: 0.8rem;
+            gap: 0.5rem;
             height: 100%;
         }
 
         .scoreboard {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 0.8rem;
-            flex: 1;
+            gap: 0.6rem;
+            flex: 2; /* 给比分板更多空间 */
         }
 
         .team {
@@ -117,11 +116,11 @@
             border: 1px solid var(--card-border);
             color: var(--light);
             text-align: center;
-            font-size: 1.8rem;
+            font-size: 2.2rem !important;
             font-weight: bold;
             width: 100%;
             border-radius: 8px;
-            padding: 0.5rem;
+            padding: 0.8rem;
         }
 
         .team-name input:focus {
@@ -131,24 +130,25 @@
         }
 
         .score {
-            font-size: 6.5rem;
+            font-size: 8rem;
             font-weight: bold;
-            margin: 0.8rem 0;
+            margin: 0.4rem 0;
             color: var(--score-color);
-            text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+            text-shadow: 0 0 20px rgba(255, 255, 255, 0.7);
         }
 
         .team-stats {
             display: flex;
             justify-content: space-between;
-            margin-top: 0.8rem;
-            font-size: 1.4rem;
+            margin-top: 0.5rem;
+            font-size: 1.6rem;
         }
 
         .fouls-display {
             display: flex;
             align-items: center;
             gap: 0.5rem;
+            font-weight: bold;
         }
 
         .fouls-warning {
@@ -176,13 +176,7 @@
         }
 
         .score-controls {
-            display: flex;
-            justify-content: center;
-            gap: 0.5rem;
-            margin-top: 0.8rem;
-            flex-wrap: wrap;
-            opacity: 0.7;
-            transition: opacity 0.3s;
+            display: none;
         }
 
         .score-controls:hover {
@@ -241,15 +235,16 @@
             backdrop-filter: blur(10px);
             border: 1px solid var(--card-border);
             box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+            flex: 1; /* 计时器区域保持适当大小 */
         }
 
         .main-timer {
-            font-size: 4.5rem;
+            font-size: 5.5rem;
             font-weight: bold;
             margin: 0.5rem 0;
             font-family: 'Courier New', monospace;
             color: var(--timer-color);
-            text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.6);
         }
 
         .shot-clock-container {
@@ -260,21 +255,22 @@
         }
 
         .shot-clock {
-            font-size: 2.8rem;
+            font-size: 3.5rem !important;
             font-family: 'Courier New', monospace;
             background: var(--darker);
             color: white;
-            padding: 0.5rem 1rem;
-            border-radius: 8px;
-            min-width: 80px;
-            border: 1px solid var(--card-border);
+            padding: 0.8rem 1.5rem;
+            border-radius: 12px;
+            min-width: 120px;
+            border: 2px solid var(--card-border);
             text-align: center;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
         }
-
         .period {
-            font-size: 1.4rem;
+            font-size: 1.8rem !important;
             margin-bottom: 0.8rem;
             font-weight: bold;
+            color: var(--accent);
         }
 
         .timer-controls {
@@ -312,7 +308,7 @@
         footer {
             text-align: center;
             margin-top: 0.8rem;
-            padding: 0.5rem;
+            padding: 0.3rem;
             font-size: 0.9rem;
             opacity: 0.8;
         }
@@ -568,12 +564,12 @@
             font-size: 0.9rem;
         }
 
-        /* 暂停相关样式 */
         .timeouts-display {
             display: flex;
             align-items: center;
-            gap: 0.5rem;
-            margin-top: 0.5rem;
+            gap: 0.3rem;
+            margin-top: 0.3rem;
+            font-size: 1.2rem;
         }
 
         .timeout-btn {
@@ -616,6 +612,186 @@
             font-weight: bold;
             animation: pulse 1.5s infinite;
         }
+        /* 缩小底部按钮 */
+        .small-btn {
+            padding: 0.4rem 0.6rem !important;
+            font-size: 0.8rem !important;
+            border-radius: 6px !important;
+            opacity: 0.8;
+            transition: all 0.2s;
+        }
+
+        .small-btn:hover {
+            opacity: 1;
+            transform: translateY(-1px);
+        }
+
+        .compact-controls {
+            display: flex;
+            justify-content: center;
+            gap: 0.3rem;
+            flex-wrap: wrap;
+            margin-top: 0.5rem;
+        }
+        /* 新增底部控制面板样式 */
+        .bottom-controls {
+            display: flex;
+            justify-content: space-between;
+            gap: 0.8rem;
+            margin-top: 0.6rem;
+            background: var(--card-bg);
+            border-radius: 15px;
+            padding: 0.8rem;
+            border: 1px solid var(--card-border);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
+        }
+
+        .team-controls {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+            flex: 1;
+        }
+
+        .team-score-controls {
+            display: flex;
+            gap: 0.3rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .team-foul-controls {
+            display: flex;
+            justify-content: center;
+            gap: 0.3rem;
+        }
+
+        .team-timeout-controls {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 0.3rem;
+            margin-top: 0.3rem;
+        }
+        /* 球队卡片内的暂停按钮样式 */
+        .timeouts-display {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-top: 0.8rem;
+            font-size: 1.4rem;
+            font-weight: bold;
+        }
+
+        .timeout-btn {
+            padding: 0.5rem 1rem;
+            font-size: 1rem;
+            background: rgba(245, 158, 11, 0.8);
+            color: var(--dark);
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.2s;
+        }
+
+        .timeout-btn:hover:not(:disabled) {
+            background: var(--warning);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+        }
+
+        .timeout-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+        /* 更新底部控制面板样式，确保所有按钮都能显示 */
+        .bottom-controls {
+            display: flex;
+            justify-content: space-between;
+            gap: 0.5rem;
+            margin-top: 0.6rem;
+            background: var(--card-bg);
+            border-radius: 15px;
+            padding: 0.6rem;
+            border: 1px solid var(--card-border);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
+            flex-wrap: wrap;
+        }
+
+        .team-controls {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            flex: 1;
+            min-width: 140px;
+        }
+
+        .team-score-controls {
+            display: flex;
+            gap: 0.2rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .team-foul-controls {
+            display: flex;
+            justify-content: center;
+            gap: 0.2rem;
+        }
+
+        .compact-controls {
+            display: flex;
+            justify-content: center;
+            gap: 0.2rem;
+            flex-wrap: wrap;
+            margin-top: 0;
+            flex: 2;
+            min-width: 300px;
+        }
+
+        .small-btn {
+            padding: 0.35rem 0.5rem !important;
+            font-size: 0.75rem !important;
+            border-radius: 5px !important;
+            opacity: 0.9;
+            transition: all 0.2s;
+            min-width: 50px;
+        }
+
+        .small-btn:hover {
+            opacity: 1;
+            transform: translateY(-1px);
+        }
+
+        /* 在移动设备上进一步优化 */
+        @media (max-width: 768px) {
+            .bottom-controls {
+                flex-direction: column;
+                gap: 0.8rem;
+            }
+            
+            .team-controls {
+                min-width: 100%;
+            }
+            
+            .compact-controls {
+                min-width: 100%;
+                order: -1; /* 将中间控制按钮移到顶部 */
+            }
+            
+            .small-btn {
+                padding: 0.4rem 0.6rem !important;
+                font-size: 0.8rem !important;
+                flex: 1;
+            }
+        }
+
     </style>
 </head>
 <body>
@@ -640,6 +816,7 @@
         </header>
 
         <!-- 移除原来的settings-panel，改为可折叠的设置面板 -->
+        <!-- 在现有的设置面板中添加以下代码 -->
         <div class="settings-panel" id="settings-panel" style="display: none;">
             <h3>比赛设置</h3>
             <div class="settings-row">
@@ -666,14 +843,36 @@
                 <span class="settings-label">中场休息时间(分钟):</span>
                 <input type="number" class="settings-input" id="halftime-duration" min="5" max="30" value="15">
             </div>
-            <!-- 在settings-panel中添加 -->
+            <!-- 新增：节间休息时间设置 -->
+            <div class="settings-row">
+                <span class="settings-label">节间休息时间(秒):</span>
+                <input type="number" class="settings-input" id="quarter-break-duration" min="10" max="300" value="120">
+            </div>
+            
+            <div class="settings-row">
+                <span class="settings-label">比赛控制:</span>
+                <div>
+                    <button class="btn btn-secondary small-btn" id="new-game">新比赛 (C)</button>
+                    <button class="btn btn-primary small-btn" id="save-game">保存比赛 (V)</button>
+                </div>
+            </div>
+            
+            <div class="settings-row">
+                <span class="settings-label">犯规控制:</span>
+                <div>
+                    <!-- 新增：重置犯规按钮 -->
+                    <button class="btn btn-warning small-btn" id="reset-fouls">重置犯规 (F)</button>
+                </div>
+            </div>
+            
             <div class="settings-row">
                 <span class="settings-label">撤销/恢复:</span>
                 <div>
-                    <button class="btn btn-warning" id="undo-btn" style="padding: 0.3rem 0.6rem; font-size: 0.8rem;">撤销</button>
-                    <button class="btn btn-success" id="redo-btn" style="padding: 0.3rem 0.6rem; font-size: 0.8rem;">恢复</button>
+                    <button class="btn btn-warning small-btn" id="undo-btn">撤销</button>
+                    <button class="btn btn-success small-btn" id="redo-btn">恢复</button>
                 </div>
             </div>
+            
             <button class="btn btn-primary" id="close-settings">关闭设置</button>
         </div>
         
@@ -695,23 +894,16 @@
                         <div class="possession-indicator" id="home-possession-text">球权</div>
                     </div>
                     
+                    <!-- 恢复暂停按钮 -->
                     <div class="timeouts-display">
-                    
                         <button class="timeout-btn" id="home-timeout-btn" title="暂停 (D)">暂停</button>
                         <span id="home-timeouts">0</span>
                         <span>/</span>
                         <span id="home-timeouts-total">3</span>
                     </div>
-                    
-                    <div class="score-controls">
-                        <button class="btn btn-primary" id="home-add-1">+1 (Q)</button>
-                        <button class="btn btn-primary" id="home-add-2">+2 (W)</button>
-                        <button class="btn btn-primary" id="home-add-3">+3 (E)</button>
-                        <button class="btn btn-secondary" id="home-subtract">-1 (A)</button>
-                        <button class="btn btn-warning" id="home-foul">犯规 (Z)</button>
-                    </div>
                 </div>
                 
+                <!-- 客队卡片 -->
                 <div class="team">
                     <div class="team-possession" id="away-possession-indicator">● 球权</div>
                     <div class="team-name">
@@ -728,20 +920,12 @@
                         <div class="possession-indicator" id="away-possession-text">球权</div>
                     </div>
                     
+                    <!-- 恢复暂停按钮 -->
                     <div class="timeouts-display">
-                    
                         <button class="timeout-btn" id="away-timeout-btn" title="暂停 (K)">暂停</button>
                         <span id="away-timeouts">0</span>
                         <span>/</span>
                         <span id="away-timeouts-total">3</span>
-                    </div>
-                    
-                    <div class="score-controls">
-                        <button class="btn btn-primary" id="away-add-1">+1 (U)</button>
-                        <button class="btn btn-primary" id="away-add-2">+2 (I)</button>
-                        <button class="btn btn-primary" id="away-add-3">+3 (O)</button>
-                        <button class="btn btn-secondary" id="away-subtract">-1 (J)</button>
-                        <button class="btn btn-warning" id="away-foul">犯规 (M)</button>
                     </div>
                 </div>
             </div>
@@ -752,22 +936,51 @@
                 <div class="shot-clock-container">
                     <div class="shot-clock" id="shot-clock">24</div>
                 </div>
-                <div class="timer-controls">
-                    <button class="btn btn-success" id="start-timer">开始 (空格)</button>
-                    <button class="btn btn-warning" id="pause-timer">暂停 (P)</button>
-                    <button class="btn btn-secondary" id="reset-timer">重置 (R)</button>
-                    <button class="btn btn-primary" id="next-period">下一节 (N)</button>
-                    <button class="btn btn-accent" id="reset-shot-clock">重置24秒 (S)</button>
-                    <button class="btn btn-accent" id="reset-to-14">重置14秒 (L)</button>
-                    <button class="btn btn-primary" id="switch-possession">交换球权 (T)</button>
+            </div>
+            <!-- 在 timer-section 后面添加 -->
+            <div class="bottom-controls">
+                <!-- 左侧队伍控制 -->
+                <div class="team-controls">
+                    <div class="team-score-controls">
+                        <button class="btn btn-primary small-btn" id="home-add-1">+1 (Q)</button>
+                        <button class="btn btn-primary small-btn" id="home-add-2">+2 (W)</button>
+                        <button class="btn btn-primary small-btn" id="home-add-3">+3 (E)</button>
+                        <button class="btn btn-secondary small-btn" id="home-subtract">-1 (A)</button>
+                    </div>
+                    <div class="team-foul-controls">
+                        <button class="btn btn-warning small-btn" id="home-foul">犯规 (Z)</button>
+                    </div>
+                    <!-- 移除暂停按钮部分 -->
+                </div>
+
+                <!-- 中间紧凑控制按钮 -->
+                <div class="team-controls" style="max-width: 300px;">
+                    <div class="compact-controls">
+                        <button class="btn btn-success small-btn" id="start-timer">开始 (空格)</button>
+                        <button class="btn btn-warning small-btn" id="pause-timer">暂停 (P)</button>
+                        <button class="btn btn-secondary small-btn" id="reset-timer">重置 (R)</button>
+                        <button class="btn btn-primary small-btn" id="next-period">下一节 (N)</button>
+                        <button class="btn btn-accent small-btn" id="reset-shot-clock">24秒 (S)</button>
+                        <button class="btn btn-accent small-btn" id="reset-to-14">14秒 (L)</button>
+                        <button class="btn btn-primary small-btn" id="switch-possession">球权 (T)</button>
+                    </div>
+                </div>
+
+                <!-- 右侧队伍控制 -->
+                <div class="team-controls">
+                    <div class="team-score-controls">
+                        <button class="btn btn-primary small-btn" id="away-add-1">+1 (U)</button>
+                        <button class="btn btn-primary small-btn" id="away-add-2">+2 (I)</button>
+                        <button class="btn btn-primary small-btn" id="away-add-3">+3 (O)</button>
+                        <button class="btn btn-secondary small-btn" id="away-subtract">-1 (J)</button>
+                    </div>
+                    <div class="team-foul-controls">
+                        <button class="btn btn-warning small-btn" id="away-foul">犯规 (M)</button>
+                    </div>
+                    <!-- 移除暂停按钮部分 -->
                 </div>
             </div>
-            
-            <div class="game-controls">
-                <button class="btn btn-secondary btn-large" id="new-game">新比赛 (C)</button>
-                <button class="btn btn-primary btn-large" id="save-game">保存比赛 (V)</button>
-                <button class="btn btn-warning btn-large" id="reset-fouls">重置犯规 (F)</button>
-            </div>
+
             
             <div class="keyboard-shortcuts" id="keyboard-shortcuts">
                 <h3>键盘快捷键</h3>
@@ -897,6 +1110,9 @@
             stopClockPeriod: 4, // 从第4节开始停表
             halftimeDuration: 15 * 60, // 中场休息时间，以秒为单位
             halftimeRunning: false,
+            quarterBreakDuration: 120, // 节间休息时间，以秒为单位
+            quarterBreakRunning: false, // 节间休息是否进行中
+            quarterBreakInterval: null, // 节间休息计时器
             pausedNoStopClock: false // 是否在非停表节暂停
         };
 
@@ -1028,7 +1244,11 @@
             
             // 快捷键显示切换
             elements.toggleShortcuts.addEventListener('click', toggleShortcutsDisplay);
+            // 添加重置犯规按钮事件
+            document.getElementById('reset-fouls').addEventListener('click', resetFouls);
             
+            // 添加节间休息时间设置事件
+            document.getElementById('quarter-break-duration').addEventListener('change', updateQuarterBreakDuration);            
             // 设置更改
             elements.periodTimeInput.addEventListener('change', updatePeriodTime);
             elements.overtimePeriodInput.addEventListener('change', updateOvertimePeriod);
@@ -1037,7 +1257,11 @@
             elements.stopClockPeriodInput.addEventListener('change', updateStopClockPeriod);
             elements.halftimeDurationInput.addEventListener('change', updateHalftimeDuration);
         }
-
+        // 在现有的设置更改函数后添加
+        function updateQuarterBreakDuration() {
+            state.quarterBreakDuration = parseInt(document.getElementById('quarter-break-duration').value);
+            saveState();
+        }
         // 更新每节时间
         function updatePeriodTime() {
             saveHistory(); // 在修改状态前保存历史
@@ -1198,6 +1422,7 @@
         }
 
         // 中场休息功能
+        // 修复 startHalftime 函数，确保倒计时结束后自动跳转
         function startHalftime() {
             pauseGameTimer();
             state.halftimeRunning = true;
@@ -1206,31 +1431,67 @@
             elements.gameTimer.textContent = formatTime(halftimeTime);
             elements.gameTimer.classList.add('pause-timer');
             
+            // 修复：重新获取 period 元素的引用
+            const periodElement = document.getElementById('period');
+            if (periodElement) {
+                periodElement.parentElement.textContent = "中场休息";
+            }
+            
             state.timeoutInterval = setInterval(() => {
                 if (halftimeTime > 0) {
                     halftimeTime--;
                     elements.gameTimer.textContent = formatTime(halftimeTime);
                 } else {
-                    endHalftime();
+                    endHalftime(); // 倒计时结束后自动跳转
                 }
             }, 1000);
             
             showNotification(`中场休息开始 (${state.halftimeDuration/60}分钟)`);
         }
 
-        // 结束中场休息
+        // 修复 startQuarterBreak 函数，确保倒计时结束后自动跳转
+        function startQuarterBreak() {
+            pauseGameTimer();
+            state.quarterBreakRunning = true;
+            
+            let breakTime = state.quarterBreakDuration;
+            elements.gameTimer.textContent = formatTime(breakTime);
+            elements.gameTimer.classList.add('pause-timer');
+            
+            // 修复：重新获取 period 元素的引用
+            const periodElement = document.getElementById('period');
+            if (periodElement) {
+                periodElement.parentElement.textContent = "节间休息";
+            }
+            
+            state.quarterBreakInterval = setInterval(() => {
+                if (breakTime > 0) {
+                    breakTime--;
+                    elements.gameTimer.textContent = formatTime(breakTime);
+                } else {
+                    endQuarterBreak(); // 倒计时结束后自动跳转
+                }
+            }, 1000);
+            
+            showNotification(`节间休息开始 (${state.quarterBreakDuration}秒)`);
+        }
+
+        // 修复 endHalftime 函数
         function endHalftime() {
             clearInterval(state.timeoutInterval);
             state.halftimeRunning = false;
             elements.gameTimer.classList.remove('pause-timer');
             
-            // 恢复比赛计时器显示
-            updateTimerDisplay();
+            // 修复：重新获取 period 元素的引用
+            const periodElement = document.getElementById('period');
+            if (periodElement) {
+                periodElement.parentElement.innerHTML = `第 <span id="period">${state.period}</span> 节`;
+                // 重新获取引用
+                elements.period = document.getElementById('period');
+            }
             
-            // 播放中场结束声音
-            playSound('halftimeEnd');
-            
-            showNotification('中场休息结束');
+            // 进入下一节
+            advanceToNextPeriod();
         }
 
         // 播放声音
@@ -1545,15 +1806,59 @@
             }
         }
 
-        // 下一节
+        // 修复 nextPeriod 函数，添加手动打断休息的功能
         function nextPeriod() {
-            saveHistory(); // 在修改状态前保存历史
+            saveHistory();
+            
+            // 如果当前是节间休息，手动结束休息
+            if (state.quarterBreakRunning) {
+                endQuarterBreak();
+                return;
+            }
+            
+            // 如果当前是中场休息，手动结束休息
+            if (state.halftimeRunning) {
+                endHalftime();
+                return;
+            }
+            
             // 如果是第二节，先进入中场休息
             if (state.period === 2 && !state.halftimeRunning) {
                 startHalftime();
                 return;
             }
             
+            // 除了中场休息外，其他节间都进入节间休息
+            if (state.period !== 2 && state.period !== 4 && state.period < 4) {
+                startQuarterBreak();
+                return;
+            }
+            
+            // 直接进入下一节（适用于中场休息后和加时赛）
+            advanceToNextPeriod();
+        }
+
+        // 修复 endQuarterBreak 函数
+        function endQuarterBreak() {
+            clearInterval(state.quarterBreakInterval);
+            state.quarterBreakRunning = false;
+            elements.gameTimer.classList.remove('pause-timer');
+            
+            // 修复：重新获取 period 元素的引用
+            const periodElement = document.getElementById('period');
+            if (periodElement) {
+                periodElement.parentElement.innerHTML = `第 <span id="period">${state.period}</span> 节`;
+                // 重新获取引用
+                elements.period = document.getElementById('period');
+            }
+            
+            // 进入下一节
+            advanceToNextPeriod();
+        }
+
+
+        // 修复 advanceToNextPeriod 函数
+        function advanceToNextPeriod() {
             state.period++;
             
             // 设置下一节的时间
@@ -1566,11 +1871,13 @@
             // 重置24秒计时器
             resetShotClock();
             
+            // 确保节数显示正确更新
             updateUI();
             saveState();
             
             showNotification(`进入第${state.period}节`);
         }
+
 
         // 交换球权
         function switchPossession() {
@@ -1633,6 +1940,7 @@
         }
 
         // 更新UI
+        // 在 updateUI 函数中添加节数显示的安全检查
         function updateUI() {
             elements.homeScore.textContent = state.homeScore;
             elements.awayScore.textContent = state.awayScore;
@@ -1644,7 +1952,21 @@
             elements.awayTimeouts.textContent = state.awayTimeouts;
             elements.homeTimeoutsTotal.textContent = state.timeoutsPerTeam;
             elements.awayTimeoutsTotal.textContent = state.timeoutsPerTeam;
-            elements.period.textContent = state.period;
+            
+            // 修复：安全地更新节数显示
+            if (!state.halftimeRunning && !state.quarterBreakRunning) {
+                const periodElement = document.getElementById('period');
+                if (periodElement) {
+                    periodElement.textContent = state.period;
+                } else {
+                    // 如果元素丢失，重新创建
+                    const periodContainer = document.querySelector('.period');
+                    if (periodContainer) {
+                        periodContainer.innerHTML = `第 <span id="period">${state.period}</span> 节`;
+                        elements.period = document.getElementById('period');
+                    }
+                }
+            }
             
             // 更新暂停按钮状态
             elements.homeTimeoutBtn.disabled = state.homeTimeouts >= state.timeoutsPerTeam;
@@ -1661,7 +1983,6 @@
             elements.homePossessionText.classList.toggle('active', state.possession === 'home');
             elements.awayPossessionText.classList.toggle('active', state.possession === 'away');
         }
-
         // 更新罚球指示器
         function updateBonusIndicator() {
             // 根据篮球规则，当一支队伍单节犯规达到5次时，对方进入罚球状态
@@ -1682,15 +2003,13 @@
             }
         }
 
-        // 更新计时器显示
+        // 在updateTimerDisplay函数中更新条件判断
         function updateTimerDisplay() {
             if (state.timeoutRunning && state.period >= state.stopClockPeriod) {
-                // 停表节数的暂停，计时器已经在单独更新
                 return;
             }
             
-            if (state.halftimeRunning) {
-                // 中场休息时，计时器已经在单独更新
+            if (state.halftimeRunning || state.quarterBreakRunning) {
                 return;
             }
             
@@ -1713,6 +2032,7 @@
         }
 
         // 从本地存储加载状态
+        // 在loadState函数中添加
         function loadState() {
             const savedState = localStorage.getItem('basketballScoreboard');
             if (savedState) {
@@ -1726,6 +2046,9 @@
                 elements.timeoutsPerTeamInput.value = state.timeoutsPerTeam;
                 elements.stopClockPeriodInput.value = state.stopClockPeriod;
                 elements.halftimeDurationInput.value = state.halftimeDuration / 60;
+                
+                // 新增：加载节间休息时间
+                document.getElementById('quarter-break-duration').value = state.quarterBreakDuration || 120;
             }
         }
 
